@@ -8,6 +8,8 @@
 
 Choose install modified firmware or restore original Yaesu firmware. Requires the exact official December 2022 Yaesu firmware ZIP for a new installation. Extract the download and read START-HERE.md before opening the HTML in desktop Edge or Chrome. One physical FT-891 has passed install and restore; first-time backup and recovery workflow passed offline tests. This is an experimental pre-release, not a full RF qualification. No TX-inhibit change.
 
+**[Operating guide — all modified radio features](OPERATING-GUIDE.md)** · exact button sequences, profiles, shortcuts and LCD illustrations.
+
 The earlier v0.1.0 package below is retained for the original N1RWJ build only; it is not the stock-direct installer.
 
 
