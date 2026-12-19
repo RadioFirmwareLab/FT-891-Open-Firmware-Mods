@@ -6,6 +6,20 @@ This is the everyday operating guide, not the installation procedure. See the [r
 
 **Receive-only familiarisation:** avoid pressing any control labelled QTUNE, TNR, MOX or a transmit voice-memory shortcut. The firmware does not disable transmission. Check TX frequency, power, mode, SPLIT, clarifier and audio/PTT routing before any authorised transmission. Do not enter Service Alignment with this firmware installed.
 
+## Front-panel reference — official Yaesu manuals
+
+Use Yaesu's actual front-panel drawings to identify the controls. The drawings show the **stock** radio; the modified screens in this guide are described using the pinned firmware source and real radio photographs, not simulator mockups.
+
+- [Operating Manual — front panel controls, printed pages 17–21](https://www.yaesu.com/Files/4CB893D7-1018-01AF-FA97E9E9AD48B50C/FT-891_OM_ENG_EH065H201_1611A-BO-2.pdf#page=19): control 17 is the small, lower-left MULTI knob; 14 is the large right-hand MAIN DIAL; 11 is F, 12 is A/B/C, 13 is CLAR. BAND and FAST are on top.
+- [Quick Manual — actual front-panel overview](https://www.yaesu.com/Files/4CB893D7-1018-01AF-FA97E9E9AD48B50C/FT-891_QM_ENG_EH065H550.pdf#page=1): stock navigation and button operation.
+- [Advance Manual — FUNCTION-1 and WIDTH illustration, page 30](https://www.yaesu.com/Files/4CB893D7-1018-01AF-FA97E9E9AD48B50C/FT-891_Advance_Manual_ENG_1806-F.pdf#page=30) and [tuning menu, page 72](https://www.yaesu.com/Files/4CB893D7-1018-01AF-FA97E9E9AD48B50C/FT-891_Advance_Manual_ENG_1806-F.pdf#page=72): stock function displays and menu settings.
+- [CAT Operation Reference Book (1909-C)](https://www.yaesu.com/Files/4CB893D7-1018-01AF-FA97E9E9AD48B50C/FT-891_CAT_OM_ENG_1909-C.pdf): stock serial commands; additional commands are documented by the firmware project.
+- [Official FT-891 product downloads](https://public2024.yaesu.com/product-detail.aspx?CatName=HF+Transceivers%2FAmplifiers&Model=FT-891): manuals, front-panel photograph and official firmware update instructions.
+
+For stock navigation, see [Operating Manual — function key assignment, printed page 45](https://www.yaesu.com/Files/4CB893D7-1018-01AF-FA97E9E9AD48B50C/FT-891_OM_ENG_EH065H201_1611A-BO-2.pdf#page=47) and [numbered menu operation, printed page 51](https://www.yaesu.com/Files/4CB893D7-1018-01AF-FA97E9E9AD48B50C/FT-891_OM_ENG_EH065H201_1611A-BO-2.pdf#page=53). The RFL build extends stock F-key navigation: repeated brief F presses reach MODS (confirmed on the actual radio); holding F for approximately two seconds from normal RX opens the numbered settings menus. Long MULTI saves a profile only inside the PROFL slot picker.
+
+The MODS photograph below is from the actual modified FT-891. Other modified screens will be illustrated with real photographs when available.
+
 ## 1. F button — one-handed shortcuts
 
 On the normal receive screen, close any open popup first.
@@ -22,13 +36,9 @@ On the normal receive screen, close any open popup first.
 
 A/B/C can be assigned to transmitting functions, so read the labels before touching them. RFL changes the key-bus latch only, not routine MULTI pushes or tuning. Original simultaneous F+letter chords still work. On the normal list, tap F to move through pages; hold F to leave it. Inside the numbered menu, tap F to leave.
 
-![N1RWJ simulator illustration of the shifted favourites](https://raw.githubusercontent.com/rwjblue/ft-891-patches/000d069a22d8c38289a244d9cbc53d4264446051/docs/mockups/menu-favorites.png)
-
-*Upstream illustration (coloured highlights for clarity). In RFL the preview stays after releasing F.*
-
 ## 2. MODS — QTUNE, PROFL and PWR
 
-Tap F repeatedly until MODS appears. Turn the small **MULTI** knob to highlight a cell, then press MULTI to open it. Do not confuse the large main tuning dial with MULTI.
+Tap F repeatedly until MODS appears. Turn the small lower-left **MULTI** knob to highlight a cell, then press MULTI to open it. Do not confuse the large main tuning dial with MULTI.
 
 | QTUNE | PROFL | PWR |
 | :---: | :---: | :---: |
@@ -43,10 +53,6 @@ Tap F repeatedly until MODS appears. Turn the small **MULTI** knob to highlight 
 To bind an individual eligible tool, highlight PWR (or QTUNE, which can transmit) without pushing MULTI, then hold A/B/C until saved. PROFL is grid-only. PWR can also be assigned as a shifted favourite with F+letter or to Shift MULTI with F+push MULTI while highlighted.
 
 ## 3. PROFL — four operating profiles
-
-![N1RWJ simulator profile picker showing four slots](https://raw.githubusercontent.com/rwjblue/ft-891-patches/000d069a22d8c38289a244d9cbc53d4264446051/docs/mockups/profiles.png)
-
-*Upstream simulator illustration; the four slots are user-recorded, not factory presets.*
 
 The labels are P1:SSB, P2:CW, P3:FT8 and P4:USR. They are names only: any slot can store any supported mode.
 
@@ -88,10 +94,6 @@ Shift MULTI defaults to this dynamic setting unless previously customised. Hold 
 
 ## 6. Plain keys, favourite keys and Shift MULTI
 
-![N1RWJ simulator illustration of plain key pages](https://raw.githubusercontent.com/rwjblue/ft-891-patches/000d069a22d8c38289a244d9cbc53d4264446051/docs/mockups/softkey-pages.png)
-
-*Earlier upstream illustration; the actual P1 bank also follows the operating mode.*
-
 - **P1:** separate A/B/C assignments for SSB, CW, DATA/RTTY and FM/AM; changes automatically with mode. Initially seeded from stock assignments.
 - **P2:** one universal bank (default WDH, DNR, MON). On RX, latch F then CLAR, or hold F and tap CLAR. P2 remains selected when changing modes; return to P1 to retrieve the new mode bank.
 - **Shift:** independent shared A/B/C favourites, irrespective of normal page. Default KEY (04-01), HSP (16-01), BFO (11-07); existing assignments take precedence.
@@ -128,13 +130,11 @@ DATA-U/DATA-L now use a 3000 Hz default with WDH and NAR off; NAR still gives 30
 
 ## 9. Metering and voice memory
 
-![N1RWJ LCD illustration of dual TX meters and voltage overlay](https://raw.githubusercontent.com/rwjblue/ft-891-patches/000d069a22d8c38289a244d9cbc53d4264446051/docs/mockups/dual-tx-meter.png)
-
-*Upstream illustration, not a measurement on the RFL build.*
-
 - Live DC voltage is shown at top right on the operating screen; CAT RM8; reads decivolts. It is a supply reading, not a battery-capacity gauge.
 - Tap F to the stock MTR function; choose the primary TX meter as usual (MULTI). In TX the secondary is automatic: PO→SWR, SWR→PO, ALC→PO, COMP→ALC, ID→PO. The RX sub-VFO/clarifier/memory line returns in receive. No additional meter menu.
 - **Voice memory repeat (experimental TX feature):** CH1–CH5 assignments on the normal A/B/C keys have the usual short-press playback (local review with PB off; transmit with PB on). Source adds a roughly one-second hold in idle simplex SSB with PB on and nonzero 04-04 BEACON INTERVAL: immediately requests TX and up to five additional repeats, with listening gaps and RP status. A fresh key input, main dial or MULTI movement, or interfering TX conditions cancel the repeat. Shift favourites remain one-shot. Do not arm repeat during receive-only demonstration. This feature is simulator-only, not validated for on-air use.
+
+The added RM8, VS and FK CAT behaviour is described by the pinned patch sources; do not assume that the stock CAT manual documents these extensions.
 
 ## 10. Exact build coverage
 
@@ -153,4 +153,4 @@ The 24 enabled patches are covered as follows:
 
 Not selected: separate scope/CAT spectrum, automatic SWR sweep/plot/replay, meter peak holds, ATAS tune/CAT tune, US 60 m VFO extension, waitdefer, modekeys, quickdial_fine, ifshift_preserve or scratch-bus. The normal stock scope/tuner remain available; this list does not promise the optional upstream additions.
 
-**Source and credit:** [N1RWJ distribution 8 manifest](https://github.com/rwjblue/ft-891-firmware-study/blob/78a1d35c559450dc087cc6b90f501c065210ea41/data/firmware-distributions/8.json), [pinned N1RWJ patch guides and illustrations](https://github.com/rwjblue/ft-891-patches/tree/000d069a22d8c38289a244d9cbc53d4264446051/patches), [pinned 891flash community patch catalog](https://github.com/rwjblue/891flash/tree/e0cc5c8e1636eb0aa4453fdbc99e3900e5b0dc6e/patches), and [RFL source diff](source/latch-only.diff). All source documentation was checked against the RC2 recipe: 23 unchanged distribution patches and the RFL replacement key-bus. Credit to N1RWJ / Robert Jackson, Franco Venturi and 891flash contributors. RFL is independent of Yaesu and N1RWJ. Existing MIT notices remain in the repository.
+**Source and credit:** [N1RWJ distribution 8 manifest](https://github.com/rwjblue/ft-891-firmware-study/blob/78a1d35c559450dc087cc6b90f501c065210ea41/data/firmware-distributions/8.json), [pinned N1RWJ patch guides](https://github.com/rwjblue/ft-891-patches/tree/000d069a22d8c38289a244d9cbc53d4264446051/patches), [pinned 891flash community patch catalog](https://github.com/rwjblue/891flash/tree/e0cc5c8e1636eb0aa4453fdbc99e3900e5b0dc6e/patches), and [RFL source diff](https://github.com/RadioFirmwareLab/FT-891-Open-Firmware-Mods/blob/main/source/latch-only.diff). All source documentation was checked against the RC2 recipe: 23 unchanged distribution patches and the RFL replacement key-bus. Credit to N1RWJ / Robert Jackson, Franco Venturi and 891flash contributors. RFL is independent of Yaesu and N1RWJ. Existing MIT notices remain in the repository.
