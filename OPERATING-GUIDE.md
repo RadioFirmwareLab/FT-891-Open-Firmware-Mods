@@ -6,23 +6,27 @@ This is the everyday operating guide, not the installation procedure. See the [r
 
 **Receive-only familiarisation:** avoid pressing any control labelled QTUNE, TNR, MOX or a transmit voice-memory shortcut. The firmware does not disable transmission. Check TX frequency, power, mode, SPLIT, clarifier and audio/PTT routing before any authorised transmission. Do not enter Service Alignment with this firmware installed.
 
-## Front-panel reference — official Yaesu manuals
+## Front-panel controls and display
 
-Use Yaesu's actual front-panel drawings to identify the controls. The drawings show the **stock** radio; the modified screens in this guide are described using the pinned firmware source and real radio photographs, not simulator mockups.
+![FT-891 functional map showing the top keys, MULTI knob, F, A/B/C, CLAR, LCD and main dial](RFL-FT891-control-map.svg)
 
-- [Operating Manual — front panel controls, printed pages 17–21](https://www.yaesu.com/Files/4CB893D7-1018-01AF-FA97E9E9AD48B50C/FT-891_OM_ENG_EH065H201_1611A-BO-2.pdf#page=19): control 17 is the small, lower-left MULTI knob; 14 is the large right-hand MAIN DIAL; 11 is F, 12 is A/B/C, 13 is CLAR. BAND and FAST are on top.
-- [Quick Manual — actual front-panel overview](https://www.yaesu.com/Files/4CB893D7-1018-01AF-FA97E9E9AD48B50C/FT-891_QM_ENG_EH065H550.pdf#page=1): stock navigation and button operation.
-- [Advance Manual — FUNCTION-1 and WIDTH illustration, page 30](https://www.yaesu.com/Files/4CB893D7-1018-01AF-FA97E9E9AD48B50C/FT-891_Advance_Manual_ENG_1806-F.pdf#page=30) and [tuning menu, page 72](https://www.yaesu.com/Files/4CB893D7-1018-01AF-FA97E9E9AD48B50C/FT-891_Advance_Manual_ENG_1806-F.pdf#page=72): stock function displays and menu settings.
-- [CAT Operation Reference Book (1909-C)](https://www.yaesu.com/Files/4CB893D7-1018-01AF-FA97E9E9AD48B50C/FT-891_CAT_OM_ENG_1909-C.pdf): stock serial commands; additional commands are documented by the firmware project.
-- [Official FT-891 product downloads](https://public2024.yaesu.com/product-detail.aspx?CatName=HF+Transceivers%2FAmplifiers&Model=FT-891): manuals, front-panel photograph and official firmware update instructions.
+*Original RFL position map, based on the physical control descriptions in Yaesu's FT-891 Operating Manual, printed pp. 17–21, and Quick Manual. Not to scale. The LCD rectangle identifies the physical display, not a fabricated screenshot.*
 
-For stock navigation, see [Operating Manual — function key assignment, printed page 45](https://www.yaesu.com/Files/4CB893D7-1018-01AF-FA97E9E9AD48B50C/FT-891_OM_ENG_EH065H201_1611A-BO-2.pdf#page=47) and [numbered menu operation, printed page 51](https://www.yaesu.com/Files/4CB893D7-1018-01AF-FA97E9E9AD48B50C/FT-891_OM_ENG_EH065H201_1611A-BO-2.pdf#page=53). The RFL build extends stock F-key navigation: repeated brief F presses reach MODS (confirmed on the actual radio); holding F for approximately two seconds from normal RX opens the numbered settings menus. Long MULTI saves a profile only inside the PROFL slot picker.
+- **MULTI** is the small lower-left rotary/push control. Turn to highlight or adjust; push to choose. The large MAIN DIAL on the right is primarily for tuning.
+- **F**, **A**, **B**, **C**, **CLAR** are in that order beneath the LCD. Read the current soft-key labels on the display before using A/B/C.
+- **BAND** and **FAST** are on the top edge. A/B selects the active VFO; the PWR/LOCK key is distinct from the software PWR function.
+- In normal receive, the LCD shows the active frequency, mode, meter, sub-VFO/clarifier information and soft-key labels. The separate TX/BUSY lamp is green for open squelch and red in TX. On the modified build the voltage is shown at the top right. See the genuine MODS LCD photograph in section 2.
+- Brief F presses cycle the function pages, including MODS on this firmware. Hold F approximately two seconds from normal RX for numbered menus; the stock manual describes a shorter hold. In a numbered menu, turn MULTI to select, push to edit, turn to change, push to save, then tap F to exit.
 
-The MODS photograph below is from the actual modified FT-891. Other modified screens will be illustrated with real photographs when available.
+![Numbered menu and standard function navigation sequences](RFL-FT891-menu-navigation.svg)
+
+*RFL sequence diagram based on the stock navigation described in the Yaesu Operating Manual, printed pp. 44–45 and 51, with modified F timing. Not a simulated LCD.*
 
 ## 1. F button — one-handed shortcuts
 
 On the normal receive screen, close any open popup first.
+
+![Three F-key gestures and their results](RFL-FT891-F-gestures.svg)
 
 | Gesture | Action |
 |---|---|
@@ -55,6 +59,8 @@ To bind an individual eligible tool, highlight PWR (or QTUNE, which can transmit
 ## 3. PROFL — four operating profiles
 
 The labels are P1:SSB, P2:CW, P3:FT8 and P4:USR. They are names only: any slot can store any supported mode.
+
+![Profile save and recall button sequence](RFL-FT891-profile-steps.svg)
 
 **Save your current setup**
 
@@ -154,3 +160,13 @@ The 24 enabled patches are covered as follows:
 Not selected: separate scope/CAT spectrum, automatic SWR sweep/plot/replay, meter peak holds, ATAS tune/CAT tune, US 60 m VFO extension, waitdefer, modekeys, quickdial_fine, ifshift_preserve or scratch-bus. The normal stock scope/tuner remain available; this list does not promise the optional upstream additions.
 
 **Source and credit:** [N1RWJ distribution 8 manifest](https://github.com/rwjblue/ft-891-firmware-study/blob/78a1d35c559450dc087cc6b90f501c065210ea41/data/firmware-distributions/8.json), [pinned N1RWJ patch guides](https://github.com/rwjblue/ft-891-patches/tree/000d069a22d8c38289a244d9cbc53d4264446051/patches), [pinned 891flash community patch catalog](https://github.com/rwjblue/891flash/tree/e0cc5c8e1636eb0aa4453fdbc99e3900e5b0dc6e/patches), and [RFL source diff](https://github.com/RadioFirmwareLab/FT-891-Open-Firmware-Mods/blob/main/source/latch-only.diff). All source documentation was checked against the RC2 recipe: 23 unchanged distribution patches and the RFL replacement key-bus. Credit to N1RWJ / Robert Jackson, Franco Venturi and 891flash contributors. RFL is independent of Yaesu and N1RWJ. Existing MIT notices remain in the repository.
+
+## Reference manuals and illustration credits
+
+These links are for deeper reference only; the operating sequences and control positions needed above are included directly in this guide. Yaesu reserves reproduction rights in its manuals; no original manual artwork is reproduced. The four RFL diagrams are independent functional drawings/sequence charts, and the MODS image is an actual photograph of the radio. No simulator LCD images are used.
+
+- [Operating Manual — front panel controls, printed pages 17–21](https://www.yaesu.com/Files/4CB893D7-1018-01AF-FA97E9E9AD48B50C/FT-891_OM_ENG_EH065H201_1611A-BO-2.pdf#page=19): control 17 is the small, lower-left MULTI knob; 14 is the large right-hand MAIN DIAL; 11 is F, 12 is A/B/C, 13 is CLAR. BAND and FAST are on top.
+- [Quick Manual — actual front-panel overview](https://www.yaesu.com/Files/4CB893D7-1018-01AF-FA97E9E9AD48B50C/FT-891_QM_ENG_EH065H550.pdf#page=1): stock navigation and button operation.
+- [Advance Manual — FUNCTION-1 and WIDTH illustration, page 30](https://www.yaesu.com/Files/4CB893D7-1018-01AF-FA97E9E9AD48B50C/FT-891_Advance_Manual_ENG_1806-F.pdf#page=30) and [tuning menu, page 72](https://www.yaesu.com/Files/4CB893D7-1018-01AF-FA97E9E9AD48B50C/FT-891_Advance_Manual_ENG_1806-F.pdf#page=72): stock function displays and menu settings.
+- [CAT Operation Reference Book (1909-C)](https://www.yaesu.com/Files/4CB893D7-1018-01AF-FA97E9E9AD48B50C/FT-891_CAT_OM_ENG_1909-C.pdf): stock serial commands; additional commands are documented by the firmware project.
+- [Official FT-891 product downloads](https://public2024.yaesu.com/product-detail.aspx?CatName=HF+Transceivers%2FAmplifiers&Model=FT-891): manuals, front-panel photograph and official firmware update instructions.
