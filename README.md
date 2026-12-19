@@ -1,3 +1,5 @@
+<img align="right" src="Radio-Firmware-Lab-Logo.png" alt="Radio Firmware Lab" width="144" />
+
 # Radio Firmware Lab — FT-891 Open Firmware Mods
 
 ## Download the new FT-891 installer — v0.2.0 Experimental
