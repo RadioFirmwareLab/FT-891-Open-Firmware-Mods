@@ -1,5 +1,14 @@
 # Radio Firmware Lab — FT-891 Open Firmware Mods
 
+## Download the new FT-891 installer — v0.2.0 Experimental
+
+**[Download the installer ZIP](https://github.com/RadioFirmwareLab/FT-891-Open-Firmware-Mods/releases/download/v0.2.0/RFL-FT891-Experimental-Installer-RC2.zip)** · [Release details](https://github.com/RadioFirmwareLab/FT-891-Open-Firmware-Mods/releases/tag/v0.2.0)
+
+Choose install modified firmware or restore original Yaesu firmware. Requires the exact official December 2022 Yaesu firmware ZIP for a new installation. Extract the download and read START-HERE.md before opening the HTML in desktop Edge or Chrome. One physical FT-891 has passed install and restore; first-time backup and recovery workflow passed offline tests. This is an experimental pre-release, not a full RF qualification. No TX-inhibit change.
+
+The earlier v0.1.0 package below is retained for the original N1RWJ build only; it is not the stock-direct installer.
+
+
 Independent experimental improvements to N1RWJ's Yaesu FT-891 Open Firmware. Not affiliated with Yaesu or N1RWJ.
 
 ## F-button latch — v0.1.0 (experimental)
@@ -38,7 +47,7 @@ Release asset SHA-256: `06e1641c71cea68dfb836c12048407dc18f2f5d21ff728239272004d
 
 ### Verification and limitations
 
-The original installer was used on one physical FT-891, with operator-reported full 384 KiB MAIN readback, normal boot and successful F-button shortcut tests. The rebranded release installer was tested against the same offline fixture and mocked bootloader, and generates the byte-identical MAIN image. Full hardware qualification and RF testing have not been performed. An earlier unexpected transmission occurred on the original modified firmware; its cause is unresolved and this patch is not a demonstrated TX fix. Physical lock-button interaction has not been systematically verified.
+The original installer was used on one physical FT-891, with operator-reported full 384 KiB MAIN readback, normal boot and successful F-button shortcut tests. The rebranded release installer was tested against the same offline fixture and mocked bootloader, and generates the byte-identical MAIN image. Full hardware qualification and RF testing have not been performed. The operator traced the earlier transmit event to double-pressing soft key B while it was assigned to the tuner on the earlier non-latching firmware; this is an operator report, not an independent RF diagnosis. No TX-inhibit patch was introduced. Physical lock-button interaction has not been systematically verified.
 
 This is a MAIN-only experimental patch, not a replacement for the complete upstream firmware. Retain your original installer archive and verified radio-specific backup. Do not share those private files.
 
