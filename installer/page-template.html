@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RFL FT-891 MAIN Update</title>
+<style>
+:root{color-scheme:dark; font:16px system-ui,sans-serif;background:#10151c;color:#edf3fa}body{margin:32px auto 60px;max-width:900px;padding:0 20px}h1{font-size:30px;margin-bottom:4px}p{line-height:1.5;color:#c2cedb}section{border:1px solid #364454;border-radius:12px;padding:20px;margin:18px 0;background:#17212c}h2{font-size:19px;margin:0 0 12px}label{display:block;margin:12px 0}input,select,button{font:inherit}input[type=file]{max-width:100%}button{border:1px solid #5d879e;border-radius:7px;background:#285875;color:#fff;padding:10px 15px;margin:6px 8px 6px 0;cursor:pointer}button:disabled{opacity:.38;cursor:not-allowed}button.danger{background:#8e302b;border-color:#da7770}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0f151d;padding:12px;border-radius:7px}#log{height:160px;overflow:auto;font:12px ui-monospace,monospace}#status{border-left:4px solid #4bccb7;padding:12px;background:#192d33;line-height:1.5}progress{width:100%;height:18px}small{color:#aab9c9}.warning{color:#ffc2a9}
+</style>
+<h1>RFL FT-891</h1><p>F-key latch · MAIN only · Original 03JGG0000P → candidate 03TGG00007</p>
+<p class="warning"><strong>Experimental early-tester release: one radio tested.</strong> Leave the radio disconnected for offline verification. Read START-HERE.md before connecting a radio. Stop if anything differs from the documented procedure.</p>
+<section><h2>1. Verify your original archive</h2>
+<label>Original N1RWJ complete installer ZIP <input id="archive" type="file" accept=".zip"></label>
+<label>Separate two-pass backup ZIP (only if not in the original ZIP) <input id="backup" type="file" accept=".zip"></label>
+<button id="prepare">Verify and prepare offline</button><pre id="details"></pre><button id="download" disabled>Save private recovery ZIP</button>
+<label><input type="checkbox" id="saved" disabled> I saved the recovery ZIP and kept the original archive.</label>
+</section>
+<section><h2>2. MAIN dry run (read-only)</h2>
+<p>Close CAT applications. With DC removed, rear PGM LEFT. Connect stable DC without pressing radio POWER; display stays blank. Use the Enhanced USB serial port.</p>
+<label>Image <select id="mode"><option value="candidate">RFL F-key latch</option><option value="rollback">Original MAIN rollback</option></select></label>
+<label><input type="checkbox" id="ready"> I understand the experimental risk, verified this radio’s build identity before programming mode, and confirmed MAIN programming mode.</label>
+<button id="dry" disabled>Select Enhanced port and dry run</button><button id="cancel" disabled>Close dry run without writing</button>
+</section>
+<section><h2>3. MAIN write (requires explicit approval)</h2><p class="warning">Experimental MAIN writer; not broadly hardware-qualified. A real write erases MAIN. Never interrupt power or USB while erasing, writing or reading back.</p>
+<label>If all checks pass and you accept the risk, type the selected build code exactly: <input id="confirm" autocomplete="off" disabled></label>
+<button class="danger" id="write" disabled>Erase, write MAIN and verify all 384 KiB</button>
+<progress id="progress" max="1" value="0"></progress><small id="progress-label"></small>
+</section>
+<div id="status" role="status">No archive selected.</div><pre id="log"></pre><button id="diag">Save diagnostics</button>
+<script>/*BUNDLE*/</script></html>

@@ -1,0 +1,4 @@
+PASS: exact archived image, two backup passes, custom identity, byte-identical candidate
+PASS: modified MAIN, falsified manifest, mismatched FRAM, PANEL and wrong candidate are rejected
+PASS: candidate mock bootloader 384 KiB byte readback; dry run no erase/select
+PASS: rollback mock bootloader 384 KiB byte readback; dry run no erase/select

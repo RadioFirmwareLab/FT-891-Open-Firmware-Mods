@@ -1,0 +1,6 @@
+PASS: exact rebranded HTML script, original deflated archive fixture, offline gate, recovery export, explicit dry run and typed write confirmation; single mocked session, full byte readback, locked after use.
+PASS: exact archived image, two backup passes, custom identity, byte-identical candidate.
+PASS: modified MAIN, falsified manifest, mismatched FRAM, PANEL and wrong candidate rejected.
+PASS: candidate and rollback mock bootloader 384 KiB byte readback; dry run no erase/select.
+PASS: patch regions and target metadata unchanged; candidate plan regions and SHA-256 unchanged.
+Physical evidence: original installer, one operator-reported radio, complete byte readback, normal boot and observed controls. No new physical testing of the rebranded installer.

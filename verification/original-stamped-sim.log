@@ -1,0 +1,21 @@
+AI0; 
+FK01W,MODEKEYS,SSBB,FUNC:00; FK01V,MODEKEYS,SSBB,FUNC:00;
+original held LCD Counter({'66f500107fd52473': 25})
+original HSP focus 5084
+AI0; 
+FK01W,MODEKEYS,SSBB,FUNC:00; FK01V,MODEKEYS,SSBB,FUNC:00;
+VS; VS2026-12-19,0000000,03TGG00007,voltmeter,bandupdown,key-bus,menu-favorites,shift-multi,dual-tx-meter,band-filters,...,custom;
+normal LCD Counter({'ac0f1d17fa84cdd7': 50})
+candidate held LCD Counter({'66f500107fd52473': 25})
+candidate latched LCD Counter({'66f500107fd52473': 250})
+latched state 13350 latch 0x80 labels ['SFT', 'TNR', 'NB', ''] TX False False
+B selected original HSP focus; TNR not triggered 13800 latch 0x0 labels ['SFT', 'TNR', 'NB', 'CLA'] TX False False
+latch again 6600 latch 0x80 labels ['KEY', 'HSP', 'BFO', 'PG2'] TX False False
+F cancel 7050 latch 0x0 labels ['SFT', 'TNR', 'NB', 'CLA'] TX False False
+short F 6150 latch 0x0 labels ['SFT', 'TNR', 'NB', 'CLA'] TX False False
+short F opens F-LIST
+long F 8300 latch 0x0 labels ['SFT', 'TNR', 'NB', 'CLA'] TX False False
+long F opens stock Menu
+latch before page toggle 6600 latch 0x80 labels ['KEY', 'HSP', 'BFO', 'PG2'] TX False False
+CLAR selects next page 7050 latch 0x0 labels ['WDH', 'DNR', 'MON', 'CLA'] TX False False
+PASS: LCD persistence, original HSP, no TX, F cancel, stock short/long F, P1/P2

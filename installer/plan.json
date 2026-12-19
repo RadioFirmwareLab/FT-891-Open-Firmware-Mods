@@ -1,0 +1,181 @@
+{
+  "originalCode": "03JGG0000P",
+  "originalNormalizedMainSha256": "952423778277f04c71136bd3aa21717c8c27d92b66bdbe90967a850035e4f75b",
+  "originalPanelSha256": "ef9e825cb614fa82f5bc5c2252efb69812f8afc0422eea7bebe83433ace6de7d",
+  "candidateMainSha256": "a7f834c4c4d05824ff3e218e6d74a6dffc02e1ac1f9ee44c90ed7655d0e4c9cc",
+  "sourcePatchSha256": "04768abc6480cf4493e16a6bfed779a3731f8937ac40d0ccf9ba7c2e48a05f05",
+  "identity": {
+    "date": "2026-12-19",
+    "code": "03TGG00007",
+    "modIds": [
+      "voltmeter",
+      "bandupdown",
+      "key-bus",
+      "menu-favorites",
+      "shift-multi",
+      "dual-tx-meter",
+      "band-filters",
+      "softkey-pages",
+      "profiles",
+      "data-wide-default",
+      "quick-tune",
+      "mode-select",
+      "voice-memory-repeat",
+      "dynamic-power",
+      "smart-quick-dial",
+      "vfo-dial-steps",
+      "clar-xit"
+    ],
+    "custom": true,
+    "menuText": "03TGG00007",
+    "verCodeText": "03TGG00007",
+    "vsReply": "VS2026-12-19,0000000,03TGG00007,voltmeter,bandupdown,key-bus,menu-favorites,shift-multi,dual-tx-meter,band-filters,...,custom;"
+  },
+  "identitySlots": [
+    [
+      274432,
+      10
+    ],
+    [
+      274449,
+      15
+    ],
+    [
+      274464,
+      128
+    ]
+  ],
+  "regions": [
+    {
+      "offset": 47410,
+      "hex": "5a041900"
+    },
+    {
+      "offset": 53032,
+      "hex": "5a041aae"
+    },
+    {
+      "offset": 53106,
+      "hex": "5a041be6"
+    },
+    {
+      "offset": 53110,
+      "hex": "5a04192e"
+    },
+    {
+      "offset": 53132,
+      "hex": "5a041c70"
+    },
+    {
+      "offset": 53154,
+      "hex": "5e041b58"
+    },
+    {
+      "offset": 53198,
+      "hex": "5e041944"
+    },
+    {
+      "offset": 143202,
+      "hex": "5e041cec"
+    },
+    {
+      "offset": 268544,
+      "hex": "6aa800ff242001306df06a2000ff2016e0047a03000402c05c0000b401306d7346045a00b9385e02afd85a00b99001306df0f0045c00002201306d73470254705a00d3e001306df0f0055c00000c01306d73470254705a00d4f86a2800ff24097a03000402b05800005a01106df27a0200041dbc5c00042801106d730c88a80047045c000002547001106df27a0200041dd05c00040a01106d730c8854706a2800ff9016a800586000106a2800ff240ba8965830000418885470f80154707a03000402a001006df47a04000402c0400a01006df47a04000402e00d0201006d310f905870001c0b70587000166df201006df30d205d1001006d736d72a800586000081fc35860ffd4188801006d74a8005470a820584000200c8a1750177010700a81010069110f905870000c0b70587000060ca85d105470188854706a2800ff2409a801586000626a2800ff241073185870005618991811faff7a0300ff24106c38a90058600002e8fda80058700028a100586000340c801a0016805860002a0c9a104a0381100a73085860000811080a0a5800fff2f1010a09a9045850ffc0a101586000040ca85470f8ff547001006df001006df101006df201006df36a2800ff9016a88046466a2800ff2409a8014720a8024530a805422c5c00fe8ca80047106a2800ff24097a01000402005c00ff2018886aa800ff90166a3800ff200f70005800028618886aa800ff90166a2800ff2409a8015860000818996aa900ff9016f0005e0419bea8005860025e6a2800ff24097a01000400005e041a12a8005860024801006d7301006d7201006d7101006d705a00d23c01006df001006df101006df201006df36a2800ff2409f0015e0419bea8005860003e6a2800ff24097a01000400805e041a12a800586000286a2800ff2409a801586000365e04196aa800587000245e04199ea8005870001af8806aa800ff90166a2800ff200fc8016aa800ff200f580001c218886aa800ff901601006d7301006d7201006d7101006d705a00d2c801006df001006df101006df201006df36a2800ff2409f0025e0419bea800586001846a2800ff2409a801586000325e04196aa800587000206a2800ff9016a80058600014f8016aa800ff9016f8c86aa800ff240b5800014e18886aa800ff90166a2800ff24097a01000401005e041a12a8005860013001006d7301006d7201006d7101006d705a00d35401006df001006df101006df201006df36a2800ff2409f0035e0419bea800586000fa5e041988a800587000265e041a3ca8ff5870001c7a01000402005e041a12a8005870000c18886aa800ff9016580000ca6a2800ff24097a01000401805e041a12a800586000b401006d7301006d7201006d7101006d705a00d46c5e0230fe01006df001006df101006df201006df36a2800ff9016a88046145c00fc5ca800586000426aa800ff90165800006e6a2800ff2408a801586000626a2800ff2409a801586000566a2800ff200f73085860004a5e04199ea800587000405e04196aa800587000367a3a007c7a030004028001006d310f90587000180b705870001201006df201006df35d1001006d7301006d727a23000402a05860ffd401006d7301006d7201006d7101006d70547000006828471401006d237a6300ffffff6830168047ec18885470f801547089ff202380ff202490ff2032f0ff203180ff201182ff204540ff201a08ff203380ff203000000000"
+    },
+    {
+      "offset": 269820,
+      "hex": "4b425431"
+    },
+    {
+      "offset": 274432,
+      "hex": "30335447473030303037"
+    },
+    {
+      "offset": 274449,
+      "hex": "303354474730303030372020202020"
+    },
+    {
+      "offset": 274464,
+      "hex": "5653323032362d31322d31392c303030303030302c303354474730303030372c766f6c746d657465722c62616e647570646f776e2c6b65792d6275732c6d656e752d6661766f72697465732c73686966742d6d756c74692c6475616c2d74782d6d657465722c62616e642d66696c746572732c2e2e2e2c637573746f6d3b0000"
+    }
+  ],
+  "sourceRecipe": {
+    "word": "03JGG0000P",
+    "revision": 8,
+    "custom": false,
+    "base": 1,
+    "rank": 0,
+    "choiceIds": [
+      "voltmeter",
+      "bandupdown",
+      "menu-favorites",
+      "shift-multi",
+      "dual-tx-meter",
+      "band-filters",
+      "softkey-pages",
+      "profiles",
+      "data-wide-default",
+      "quick-tune",
+      "mode-select",
+      "voice-memory-repeat",
+      "dynamic-power",
+      "smart-quick-dial",
+      "vfo-dial-steps",
+      "clar-xit"
+    ],
+    "catalogIds": [
+      "voltmeter",
+      "bandupdown",
+      "key-bus",
+      "menu-favorites",
+      "shift-multi",
+      "dual-tx-meter",
+      "band-filters",
+      "softkey-pages",
+      "profiles",
+      "data-wide-default",
+      "quick-tune",
+      "mode-select",
+      "voice-memory-repeat",
+      "dynamic-power",
+      "smart-quick-dial",
+      "vfo-dial-steps",
+      "clar-xit"
+    ],
+    "patchIds": [
+      "display-bus",
+      "lifecycle-bus",
+      "function-pages",
+      "tx-bus",
+      "badge-bus",
+      "voltmeter",
+      "bandupdown",
+      "key-bus",
+      "menu-favorites",
+      "shift-multi",
+      "dual-tx-meter",
+      "band-filters",
+      "softkey-pages",
+      "profiles",
+      "data-wide-default",
+      "quick-tune",
+      "mode-select",
+      "voice-memory-repeat",
+      "dynamic-power",
+      "smart-quick-dial",
+      "vfo-dial-steps",
+      "clar-xit",
+      "build-version",
+      "panel-relay"
+    ],
+    "targets": [
+      "main",
+      "panel"
+    ]
+  },
+  "sources": {
+    "ft-891-patches": "000d069a22d8c38289a244d9cbc53d4264446051",
+    "ft-891-firmware-study": "78a1d35c559450dc087cc6b90f501c065210ea41",
+    "891flash": "e0cc5c8e1636eb0aa4453fdbc99e3900e5b0dc6e"
+  }
+}

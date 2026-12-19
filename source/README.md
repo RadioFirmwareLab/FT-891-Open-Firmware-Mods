@@ -1,0 +1,5 @@
+# Source and reproducibility
+The unified diff is against ft-891-patches commit 000d069a22d8c38289a244d9cbc53d4264446051. The patch JSON preserves all replacement regions and target base hash from the original engineering candidate. The only change to its metadata is the Radio Firmware Lab identifier; plan.json records the renamed JSON digest. Candidate firmware bytes and candidate SHA-256 are unchanged.
+The source was assembled with GNU H8 binutils 2.43.1 and generic objcopy (elf32-big), not the upstream pinned 2.47 toolchain. See ../installer/plan.json for exact upstream revisions, identity slots, hashes and regions. 
+The simulation script assumes the original engineering workspace layout (study/, flasher/, stock-local/, out/radio-recipe.json); copy it into out/ and provide RFL_PATCH_JSON pointing to the supplied replacement JSON. Obtain the matching stock firmware from Yaesu yourself. Neither stock firmware nor full patched images are distributed here.
+The upstream MIT license notices are preserved. The source diff includes CPU and host test changes.

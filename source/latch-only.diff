@@ -1,0 +1,295 @@
+diff --git a/patches/key-bus/entry.s b/patches/key-bus/entry.s
+index f5fabfe..def2a9d 100644
+--- a/patches/key-bus/entry.s
++++ b/patches/key-bus/entry.s
+@@ -19,7 +19,8 @@
+ ;       * Extends Menu long-hold from 1.0 s to 2.0 s by reloading key_hold_timer = 200
+ ;         once on the first 1.0 s expiry (kb_f_hold_flags = 1).
+ ;       * Releasing [F] between 250 ms and 2.0 s without pressing another key
+-;         quietly cancels the preview (suppresses accidental F-LIST).
++;         latches the preview (suppresses accidental F-LIST).
++;       * Tap F to exit, or A/B/C/CLAR to invoke the existing F chord once.
+ ;       * Holding [F] to 2.0 s opens stock numbered Menu.
+ ;
+ ; Handler ABI:
+@@ -89,6 +90,10 @@ kb_extended:
+ ; ---------------------------------------------------------------------------
+ kb_is_normal_screen:
+ 	RX_GUARD_CALL_PRESERVE_ER23 kb_normal_guards, kb_rx_guard_walk
++	cmp.b #0, r0l
++	beq .Lnormal_done:8
++	bsr kb_allows_shift:16
++.Lnormal_done:
+ 	rts
+ 
+ ; Chords can also bind in Menu or F-LIST, but never on secondary screens.
+@@ -259,6 +264,33 @@ _kb_key_press:
+ 	mov.l	er2, @-er7
+ 	mov.l	er3, @-er7
+ 
++	; Latched page owns only A/B/C/CLAR. F cancels; other keys cancel
++	; and retain stock behavior. Never fall through an unhandled A/B/C.
++	mov.b @kb_f_hold_flags:24, r0l
++	cmp.b #0x80, r0l
++	bne .Lkp_normal:8
++	mov.b @active_key_code:24, r0l
++	cmp.b #1, r0l
++	beq .Lkp_latched_consume:8
++	cmp.b #2, r0l
++	blo .Lkp_unlatch:8
++	cmp.b #5, r0l
++	bhi .Lkp_unlatch:8
++	bsr kb_is_normal_screen:16
++	cmp.b #0, r0l
++	beq .Lkp_latched_consume:8
++	mov.b @active_key_code:24, r0l
++	mov.l #key_bus_f_chord_table, er1
++	bsr kb_call_slot:16
++.Lkp_latched_consume:
++	sub.b r0l, r0l
++	mov.b r0l, @kb_f_hold_flags:24
++	bset #0, @key_event_flags:24
++	bra .Lkb_handled:16
++.Lkp_unlatch:
++	sub.b r0l, r0l
++	mov.b r0l, @kb_f_hold_flags:24
++.Lkp_normal:
+ 	mov.b	@active_key_code:24, r0l
+ 	cmp.b	#1, r0l
+ 	bne	.Lkp_disp:16
+@@ -301,8 +333,8 @@ _kb_short_release:
+ 	cmp.b	#0, r0l
+ 	bne	.Lsr_consumed:16
+ 
+-	; Peek-and-cancel: releasing [F] after >= 250 ms on the normal screen
+-	; cancels the Shift preview quietly instead of opening F-LIST.
++	; Releasing [F] after >= 250 ms on the normal screen
++	; latches the Shift preview instead of opening F-LIST.
+ 	mov.b	@active_key_code:24, r0l
+ 	cmp.b	#1, r0l
+ 	bne	.Lsr_stock:16
+@@ -315,8 +347,8 @@ _kb_short_release:
+ 	cmp.b	#0, r0l
+ 	beq	.Lsr_clear_stock:16
+ 
+-	sub.b	r0l, r0l
+-	mov.b	r0l, @kb_f_hold_flags:24
++	mov.b #0x80, r0l	; latch preview on medium release
++	mov.b r0l, @kb_f_hold_flags:24
+ .Lsr_consumed:
+ 	mov.b	@key_event_flags:24, r0l
+ 	or.b	#0x01, r0l		; suppress final release too
+@@ -442,6 +474,15 @@ _kb_softkey_preview:
+ 	mov.l	er2, @-er7
+ 	mov.l	er3, @-er7
+ 
++	mov.b @kb_f_hold_flags:24, r0l
++	cmp.b #0x80, r0l
++	bne .Lfp_held:8
++	bsr kb_is_normal_screen:16
++	cmp.b #0, r0l
++	bne .Lfp_render:16
++	mov.b r0l, @kb_f_hold_flags:24
++	bra .Lkb_handled:16
++.Lfp_held:
+ 	mov.b	@key_dispatch_state:24, r0l
+ 	cmp.b	#1, r0l
+ 	bne	.Lkb_handled:16
+@@ -462,6 +503,8 @@ _kb_softkey_preview:
+ 	cmp.b	#0, r0l
+ 	beq	.Lkb_handled:16
+ 
++
++.Lfp_render:
+ 	; er2 = payload_base (er2_after_slot3 - 124)
+ 	sub.l	#124, er2
+ 	mov.l	#key_bus_f_preview_table, er3
+diff --git a/patches/key-bus/key_bus.h b/patches/key-bus/key_bus.h
+index f8251f6..8199e50 100644
+--- a/patches/key-bus/key_bus.h
++++ b/patches/key-bus/key_bus.h
+@@ -27,6 +27,7 @@
+ #define KEY_BUS_PHASE_FINAL 5u
+ #define KEY_BUS_KEY_F 1u
+ #define KEY_BUS_NO_KEY 0xffu
++#define KEY_BUS_LATCHED 0x80u
+ #define KEY_BUS_HOLD_RELOAD 200u
+ #define KEY_BUS_PREVIEW_THRESHOLD 150u /* 200 - 50 ticks = 250 ms */
+ 
+@@ -162,6 +163,17 @@ static inline bool key_bus_call_modal(
+ }
+ 
+ static inline bool key_bus_press(KeyBusState *s, void *ctx) {
++    if (s->f_hold_flags == KEY_BUS_LATCHED) {
++        const uint8_t k = s->active_key_code;
++        if (k >= 1u && k <= 5u) {
++            if (k != KEY_BUS_KEY_F && key_bus_is_normal_screen(s))
++                (void)key_bus_call_slot(s->f_chord, ctx, k);
++            s->f_hold_flags = 0;
++            s->key_event_flags |= 1u;
++            return true;
++        }
++        s->f_hold_flags = 0;
++    }
+     if (s->active_key_code == KEY_BUS_KEY_F) {
+         s->f_hold_flags = 0u;
+     }
+@@ -183,7 +195,7 @@ static inline bool key_bus_short_release(KeyBusState *s, void *ctx) {
+     }
+     if (s->active_key_code == KEY_BUS_KEY_F) {
+         if (key_bus_is_normal_screen(s) && key_bus_f_past_preview(s)) {
+-            s->f_hold_flags = 0u;
++            s->f_hold_flags = KEY_BUS_LATCHED;
+             s->key_event_flags = (uint8_t)(s->key_event_flags | 0x01u);
+             return true;
+         }
+@@ -235,14 +247,15 @@ static inline void key_bus_softkey_preview(
+     uint8_t *payload
+ ) {
+     s->stock_softkey_format_calls++;
+-    if (s->key_dispatch_state != 1u || s->active_key_code != KEY_BUS_KEY_F) {
+-        return;
+-    }
+-    if ((s->key_event_flags & 0x01u) != 0u) {
+-        return;
+-    }
+-    if (!key_bus_f_past_preview(s) || !key_bus_is_normal_screen(s)) {
+-        return;
++    if (s->f_hold_flags == KEY_BUS_LATCHED) {
++        if (!key_bus_is_normal_screen(s)) {
++            s->f_hold_flags = 0;
++            return;
++        }
++    } else {
++        if (s->key_dispatch_state != 1u || s->active_key_code != KEY_BUS_KEY_F ||
++            (s->key_event_flags & 1u) || !key_bus_f_past_preview(s) ||
++            !key_bus_is_normal_screen(s)) return;
+     }
+     for (uint8_t i = 0u; i < KEY_BUS_NUM_PREVIEW; i++) {
+         if (s->f_preview[i] != 0) {
+diff --git a/patches/key-bus/patch.toml b/patches/key-bus/patch.toml
+index 943da34..2cebfdd 100644
+--- a/patches/key-bus/patch.toml
++++ b/patches/key-bus/patch.toml
+@@ -1,10 +1,9 @@
+ name = "FT-891 Shared 32-Key Dispatch Bus & [F]-Shift Preview"
+-version = "1.1.1"
+-note = "Base hook bus for MAIN 01-10 that wraps six stock key phases and MULTI rotation plus the tail soft-key formatter (0x022f62), exposing erased (0xFF) handler pointer tables at 0x40000..0x402df (press, short_release, long_hold, multi_press, [F]-chord, 8-slot [F]-Shift preview, 8-slot modal_key and 8-slot turn interceptors). Extends normal-screen [F] Menu long-hold from 1.0 s to 2.0 s, triggers live Shift-layer preview after 250 ms, and quietly cancels preview on release between 250 ms and 2.0 s without opening F-LIST. Uses 1 B RAM (0xFF9016) and 0 B FRAM."
++version = "1.1.2-rfl-dev"
++note = "Base hook bus for MAIN 01-10 that wraps six stock key phases and MULTI rotation plus the tail soft-key formatter (0x022f62), exposing erased (0xFF) handler pointer tables at 0x40000..0x402df (press, short_release, long_hold, multi_press, [F]-chord, 8-slot [F]-Shift preview, 8-slot modal_key and 8-slot turn interceptors). Extends normal-screen [F] Menu long-hold from 1.0 s to 2.0 s, triggers live Shift-layer preview after 250 ms, and latches preview on release between 250 ms and 2.0 s without opening F-LIST. Tap F to cancel or A/B/C/CLAR to invoke the existing shifted shortcut; original MULTI behavior remains unchanged. Uses 1 B RAM (0xFF9016) and 0 B FRAM."
+ 
+ [testing]
+-status = "bench"
+-tested_version = "1.0"
++status = "cpu"
+ 
+ [allocations]
+ fram = []
+@@ -12,7 +11,7 @@ fram = []
+ [[allocations.main_ram]]
+ start = 0xff9016
+ end = 0xff9017
+-note = "1 B [F] 2-second hold extension state (0 = first 1 s, 1 = second 1 s)"
++note = "1 B [F] 2-second hold extension state (0 = first 1 s, 1 = second 1 s, 0x80 = latched)"
+ 
+ [[allocations.main_slots]]
+ start = 0x40000
+@@ -26,7 +25,7 @@ release = "01-10"
+ address = 0x41900
+ sources = ["entry.s"]
+ over = "erased"
+-size = 1132
++size = 1252
+ 
+ [[target.main.place]]
+ address = 0x41dfc
+diff --git a/patches/key-bus/test_host.c b/patches/key-bus/test_host.c
+index 42d2dca..e91019e 100644
+--- a/patches/key-bus/test_host.c
++++ b/patches/key-bus/test_host.c
+@@ -189,6 +189,14 @@ static void test_f_2s_hold_peek_cancel_and_preview(void) {
+     assert(s.stock_short_release_calls == 1u); /* did NOT open F-LIST */
+     assert((s.key_event_flags & 0x01u) != 0u);
+ 
++    assert(s.f_hold_flags == KEY_BUS_LATCHED);
++    s.key_dispatch_state = 0;
++    key_bus_softkey_preview(&s, &spy, payload);
++    assert(spy.preview_calls == 4u);
++    assert(key_bus_press(&s, &spy)); /* F cancels without stock press */
++    assert(s.f_hold_flags == 0);
++    s.key_dispatch_state = 1;
++    spy.preview_calls = 2;
+     /* 1.0 s hold extends to 2.0 s; preview stays live during 2nd second */
+     s.key_event_flags = 0u;
+     s.key_hold_timer = 0u;
+@@ -254,7 +262,40 @@ static void test_extended_slots(void) {
+     assert(spy.last_key == 3 && spy.last_phase == 4);
+ }
+ 
++static void test_latch_safety(void) {
++    for (unsigned guard = 0; guard < 8; guard++) {
++        for (unsigned key = 1; key <= 5; key++) {
++            KeyBusState s = {0};
++            Spy spy = {0};
++            s.f_hold_flags = KEY_BUS_LATCHED;
++            s.active_key_code = key;
++            s.f_chord[key] = spy_handler;
++            switch (guard) {
++                case 1: s.wait_display_flags = 0x80; break;
++                case 2: s.radio_mode_flags = 0x08; break;
++                case 3: s.panel_popup_screen_flags = 0x80; break;
++                case 4: s.panel_special_mode_flags = 0x82; break;
++                case 5: s.panel_tx_trigger_flags = 0x80; break;
++                case 6: s.panel_test_mode_flags = 0x08; break;
++                case 7: s.vfo_temp_and_tx_flags = 0x40; break;
++            }
++            assert(key_bus_press(&s, &spy));
++            assert(s.f_hold_flags == 0);
++            assert(s.key_event_flags & 1);
++            assert(s.stock_press_calls == 0);
++            assert(spy.calls == (guard == 0 && key != 1 ? 1u : 0u));
++        }
++    }
++    KeyBusState s = {0};
++    Spy spy = {0};
++    uint8_t payload[128] = {0};
++    s.f_hold_flags = KEY_BUS_LATCHED;
++    s.wait_display_flags = 0x80;
++    key_bus_softkey_preview(&s, &spy, payload);
++    assert(s.f_hold_flags == 0);
++}
+ int main(void) {
++    test_latch_safety();
+     test_extended_slots();
+     test_f_chord_decode_all_32_keys();
+     test_phase_dispatch_and_fallthrough();
+diff --git a/patches/key-bus/test_sim.s b/patches/key-bus/test_sim.s
+index f22f871..2761f55 100644
+--- a/patches/key-bus/test_sim.s
++++ b/patches/key-bus/test_sim.s
+@@ -409,6 +409,25 @@ _main:
+ 	btst	#0, r0l
+ 	beq	.Lfail10:16
+ 
++	; Released F latches preview, then an ordinary F press exits with no stock action.
++	mov.b @kb_f_hold_flags:24, r0l
++	cmp.b #0x80, r0l
++	bne .Lfail10:16
++	sub.b r0l,r0l
++	mov.b r0l,@key_dispatch_state:24
++	mov.l #sim_payload+118, er2
++	jsr @_kb_softkey_preview:24
++	mov.b @preview_calls:24,r0l
++	cmp.b #2,r0l
++	bne .Lfail10:16
++	jsr @_kb_key_press:24
++	mov.b @kb_f_hold_flags:24,r0l
++	cmp.b #0,r0l
++	bne .Lfail10:16
++	mov.b #1,r0l
++	mov.b r0l,@key_dispatch_state:24
++	mov.b r0l,@preview_calls:24
++
+ 	; 1.0 s long-hold reloads timer=200 and sets kb_f_hold_flags=1; 2.0 s opens stock Menu
+ 	sub.b	r0l, r0l
+ 	mov.b	r0l, @key_event_flags:24
